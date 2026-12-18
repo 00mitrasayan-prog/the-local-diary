@@ -1,0 +1,407 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background-color: #f0fdfa; /* হালকা টিল টোন */
+    color: #1e293b;
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   অ্যানিমেশন কি-ফ্রেম (Keyframes)
+   ========================================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(13, 148, 136, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(13, 148, 136, 0.4);
+    }
+}
+
+/* =========================================
+   সিনেমাটিক হেডার (Hero Header)
+   ========================================= */
+header {
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.9), rgba(15, 118, 110, 0.95)), 
+                url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* প্যারালাক্স স্ক্রোল ইফেক্ট */
+    color: #ffffff;
+    text-align: center;
+    padding: 5rem 1.5rem;
+    box-shadow: 0 10px 25px rgba(15, 118, 110, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+header h1 {
+    font-size: 2.7rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    letter-spacing: 0.5px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #ccfbf1;
+    max-width: 700px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* =========================================
+   কন্টেইনার ও কার্ড (Glassmorphism & Hover)
+   ========================================= */
+.container {
+    max-width: 880px;
+    width: 90%;
+    margin: 3rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 2.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(15, 118, 110, 0.12);
+    border-color: #99f6e4;
+}
+
+.card h2 {
+    color: #0f766e;
+    font-size: 1.65rem;
+    margin-bottom: 1.1rem;
+    position: relative;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+/* টাইটেলের নিচে আধুনিক আন্ডারলাইন অ্যানিমেশন */
+.card h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3.5px;
+    background: linear-gradient(90deg, #0d9488, #5eead4);
+    border-radius: 4px;
+    transition: width 0.35s ease;
+}
+
+.card:hover h2::after {
+    width: 110px;
+}
+
+.card p {
+    color: #475569;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+/* বুলেটের স্টাইল */
+.card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.card ul li {
+    position: relative;
+    padding-left: 1.8rem;
+    color: #334155;
+    font-size: 1.02rem;
+    transition: transform 0.2s ease;
+}
+
+.card ul li:hover {
+    transform: translateX(4px);
+}
+
+.card ul li::before {
+    content: "✦";
+    color: #0d9488;
+    font-size: 1.1rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.card ul li strong {
+    color: #0f766e;
+}
+
+/* =========================================
+   জরুরি পর্যটন গাইড (Highlighted Glow)
+   ========================================= */
+.travel-guide-card {
+    background: linear-gradient(145deg, #ffffff, #f0fdfa);
+    border: 2px solid #14b8a6;
+    animation: pulseGlow 4s infinite ease-in-out;
+}
+
+.guide-badge {
+    background: linear-gradient(90deg, #0f766e, #0d9488);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3);
+    display: inline-block;
+    margin-bottom: 0.6rem;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.3rem;
+    margin-top: 1.2rem;
+}
+
+.guide-box {
+    background: #ffffff;
+    border: 1px solid #ccfbf1;
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: all 0.3s ease;
+}
+
+.guide-box:hover {
+    transform: translateY(-4px);
+    border-color: #0d9488;
+    box-shadow: 0 8px 16px rgba(13, 148, 136, 0.12);
+}
+
+.guide-box h3 {
+    color: #0f766e;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   কীভাবে পৌঁছাবেন (How to Reach)
+   ========================================= */
+.how-to-reach-card {
+    border-left: 6px solid #0d9488;
+}
+
+.reach-list li {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem 1.1rem 2.2rem;
+    margin-bottom: 0.6rem;
+    transition: all 0.25s ease;
+}
+
+.reach-list li:hover {
+    background-color: #ffffff;
+    border-color: #0d9488;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+}
+
+.reach-list li::before {
+    content: "➔";
+    left: 0.9rem;
+    color: #0d9488;
+}
+
+/* =========================================
+   ফটো গ্যালারি (Zoom & Overlay Effects)
+   ========================================= */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.4rem;
+    margin-top: 1.2rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); /* স্মুথ জুম ইফেক্ট */
+}
+
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 1.2rem 0.8rem 0.5rem;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.gallery-item:hover .gallery-caption {
+    background: linear-gradient(to top, rgba(15, 118, 110, 0.95), transparent);
+}
+
+/* =========================================
+   বিশিষ্ট ব্যক্তিদের কার্ড
+   ========================================= */
+.person-item {
+    background-color: #f8fafc;
+    border-left: 4px solid #0d9488;
+    padding: 1.2rem 1.4rem;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.person-item:hover {
+    transform: translateX(6px);
+    background-color: #f0fdfa;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1);
+}
+
+.person-item h3 {
+    color: #1e293b;
+    font-size: 1.22rem;
+    margin-bottom: 0.35rem;
+}
+
+/* =========================================
+   ফিডব্যাক ফর্ম
+   ========================================= */
+.feedback-card input,
+.feedback-card textarea {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.feedback-card input:focus,
+.feedback-card textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.15);
+}
+
+.submit-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+}
+
+/* =========================================
+   লিঙ্ক ও বোতাম
+   ========================================= */
+.wiki-link {
+    display: inline-block;
+    color: #0d9488;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wiki-link:hover {
+    color: #115e59;
+    transform: translateX(3px);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 118, 110, 0.35);
+}
+
+/* ফুটার */
+footer {
+    text-align: center;
+    padding: 1.8rem;
+    background-color: #ffffff;
+    color: #94a3b8;
+    font-size: 0.95rem;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}

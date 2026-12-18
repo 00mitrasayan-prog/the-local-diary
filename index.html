@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Local Diary - আমাদের এলাকার ডায়েরি</title>
+
+    <!-- CSS ফাইল লিঙ্ক -->
+    <link rel="stylesheet" href="local_dairy.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <span class="eyebrow">আপনার এলাকার ডিজিটাল জানালা</span>
+            <h1>The Local Diary</h1>
+            <p>আপনার আশেপাশের গ্রাম ও শহরের গল্প, ঐতিহ্য এবং তথ্য জানুন।</p>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="ডার্ক মোড চালু করুন">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">ডার্ক মোড</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="intro">
+            <div>
+                <span class="section-kicker">Explore locally</span>
+                <h2>কোন এলাকার গল্প জানতে চান?</h2>
+                <p>একটি কার্ড বেছে নিন, অথবা নাম লিখে মুহূর্তে আপনার পছন্দের জায়গাটি খুঁজে নিন।</p>
+            </div>
+            <div class="search-wrap">
+                <label for="area-search">এলাকা খুঁজুন</label>
+                <div class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="area-search" type="search" placeholder="যেমন: নবদ্বীপ বা Nabadwip" autocomplete="off">
+                </div>
+            </div>
+        </section>
+
+        <p class="result-count" aria-live="polite"></p>
+        <ul class="area-grid" id="area-list">
+            <li class="area-card"><a href="purbasthali.html"><span class="card-icon">🌾</span><span><strong>পূর্বস্থলী</strong><small>গ্রাম · Purbasthali</small><em>নদী, সবুজ আর শান্তির ঠিকানা</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="mayapur.html"><span class="card-icon">🪷</span><span><strong>মায়াপুর</strong><small>গ্রাম · Mayapur</small><em>আধ্যাত্মিকতার সুরে বাঁধা এক শহর</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="samudragarh.html"><span class="card-icon">🌿</span><span><strong>সমুদ্রগড়</strong><small>গ্রাম · Samudragarh</small><em>মাটির গন্ধে মেশা আপন গল্প</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="matiari.html"><span class="card-icon">🏡</span><span><strong>মাটিয়ারী</strong><small>গ্রাম · Matiari</small><em>লোকজ ঐতিহ্যের উষ্ণ ঠিকানা</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="dhatrigram.html"><span class="card-icon">🧵</span><span><strong>ধাত্রীগ্রাম</strong><small>গ্রাম · Dhatrigram</small><em>হাতের কাজে জেগে থাকা ইতিহাস</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="nabadwip.html"><span class="card-icon">🛕</span><span><strong>নবদ্বীপ</strong><small>শহর · Nabadwip</small><em>ভক্তি, বিদ্যা আর নদীর মিলনভূমি</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="krishnanagar.html"><span class="card-icon">🎨</span><span><strong>কৃষ্ণনগর</strong><small>শহর · Krishnanagar</small><em>শিল্পের ছোঁয়ায় প্রাণবন্ত শহর</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="shantipur.html"><span class="card-icon">🧶</span><span><strong>শান্তিপুর</strong><small>শহর · Shantipur</small><em>তাঁতের ছন্দে বোনা সংস্কৃতি</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="ranaghat.html"><span class="card-icon">🚉</span><span><strong>রানাঘাট</strong><small>শহর · Ranaghat</small><em>চেনা পথে নতুন দিনের ডাক</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="kalna.html"><span class="card-icon">🏛️</span><span><strong>কালনা</strong><small>শহর · Kalna</small><em>মন্দিরের অলঙ্কারে রাজকীয় স্মৃতি</em></span><b>↗</b></a></li>
+            <li class="area-card"><a href="katwa.html"><span class="card-icon">🌊</span><span><strong>কাটোয়া</strong><small>শহর · Katwa</small><em>দুই নদীর স্রোতে চলমান জীবন</em></span><b>↗</b></a></li>
+        </ul>
+        <p class="empty-state" hidden>এই নামে কোনো এলাকা খুঁজে পাওয়া যায়নি।</p>
+    </main>
+
+    <footer>
+        <p>&copy; ২০২৬ The Local Diary. সর্বস্বত্ব সংরক্ষিত।</p>
+    </footer>
+
+    <script>
+        const search = document.querySelector('#area-search');
+        const cards = [...document.querySelectorAll('.area-card')];
+        const emptyState = document.querySelector('.empty-state');
+        const resultCount = document.querySelector('.result-count');
+        const themeToggle = document.querySelector('.theme-toggle');
+        const themeIcon = document.querySelector('.theme-icon');
+        const themeLabel = document.querySelector('.theme-label');
+
+        function updateTheme(isDark) {
+            document.body.classList.toggle('dark-mode', isDark);
+            themeIcon.textContent = isDark ? '☀' : '☾';
+            themeLabel.textContent = isDark ? 'লাইট মোড' : 'ডার্ক মোড';
+            themeToggle.setAttribute('aria-label', isDark ? 'লাইট মোড চালু করুন' : 'ডার্ক মোড চালু করুন');
+        }
+
+        updateTheme(localStorage.getItem('local-diary-theme') === 'dark');
+        themeToggle.addEventListener('click', () => {
+            const isDark = !document.body.classList.contains('dark-mode');
+            updateTheme(isDark);
+            localStorage.setItem('local-diary-theme', isDark ? 'dark' : 'light');
+        });
+
+        search.addEventListener('input', ({ target }) => {
+            const query = target.value.trim().toLocaleLowerCase();
+            let visible = 0;
+            cards.forEach((card) => {
+                const matches = card.textContent.toLocaleLowerCase().includes(query);
+                card.hidden = !matches;
+                if (matches) visible += 1;
+            });
+            resultCount.textContent = query ? `${visible}টি এলাকা পাওয়া গেছে` : `${cards.length}টি এলাকা`;
+            emptyState.hidden = visible !== 0;
+        });
+        resultCount.textContent = `${cards.length}টি এলাকা`;
+    </script>
+</body>
+</html>

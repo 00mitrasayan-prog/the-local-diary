@@ -1,0 +1,379 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hind Siliguri', sans-serif;
+    background: radial-gradient(circle at top left, #f0fdfa, #e6fffa, #f8fafc);
+    color: #1e293b;
+    line-height: 1.75;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   অ্যানিমেশন কি-ফ্রেম তালিকা (Keyframes)
+   ========================================= */
+@keyframes slideDownFade {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(0.97);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(13, 148, 136, 0.25);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(13, 148, 136, 0.55);
+    }
+}
+
+@keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* =========================================
+   হেডার ডিজাইন ও ডাইনামিক ইফেক্ট
+   ========================================= */
+header {
+    background: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(15, 118, 110, 0.95)), 
+                url('https://images.unsplash.com/photo-1544717302-de2939b7ef71?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #ffffff;
+    text-align: center;
+    padding: 5rem 1.5rem;
+    position: relative;
+    box-shadow: 0 12px 30px rgba(15, 118, 110, 0.3);
+}
+
+.header-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.8px;
+    animation: slideDownFade 0.8s ease-out;
+}
+
+.header-content p {
+    font-size: 1.2rem;
+    color: #ccfbf1;
+    max-width: 720px;
+    margin: 0 auto;
+    animation: slideDownFade 1s ease-out;
+}
+
+/* =========================================
+   কন্টেইনার ও কার্ড (Modern Hover Animations)
+   ========================================= */
+.container {
+    max-width: 880px;
+    width: 90%;
+    margin: 3rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex: 1;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 2.3rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: cardEntrance 0.8s ease-out both;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 35px rgba(13, 148, 136, 0.15);
+    border-color: #99f6e4;
+}
+
+.card h2 {
+    color: #0f766e;
+    font-size: 1.65rem;
+    margin-bottom: 1.1rem;
+    position: relative;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+}
+
+.card h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #0d9488, #5eead4);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+}
+
+.card:hover h2::after {
+    width: 120px;
+}
+
+.card p {
+    color: #475569;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    text-align: justify;
+}
+
+/* লিস্ট আইটেম */
+.card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.card ul li {
+    position: relative;
+    padding-left: 1.8rem;
+    color: #334155;
+    font-size: 1.02rem;
+    transition: transform 0.25s ease;
+}
+
+.card ul li:hover {
+    transform: translateX(6px);
+}
+
+.card ul li::before {
+    content: "✦";
+    color: #0d9488;
+    font-size: 1.15rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.card ul li strong {
+    color: #0f766e;
+}
+
+/* =========================================
+   হাইলাইটেড পর্যটন গাইড (Pulsing Glow)
+   ========================================= */
+.travel-guide-card {
+    background: linear-gradient(145deg, #ffffff, #f0fdfa);
+    border: 2px solid #0d9488;
+    animation: pulseGlow 3.5s infinite ease-in-out;
+}
+
+.guide-badge {
+    background: linear-gradient(90deg, #0f766e, #0d9488);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+}
+
+.pulse-badge {
+    animation: gentleBounce 2s infinite ease-in-out;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.3rem;
+    margin-top: 1.2rem;
+}
+
+.guide-box {
+    background: #ffffff;
+    border: 1px solid #ccfbf1;
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: all 0.35s ease;
+}
+
+.guide-box:hover {
+    transform: translateY(-5px);
+    border-color: #0d9488;
+    box-shadow: 0 10px 20px rgba(13, 148, 136, 0.15);
+}
+
+.guide-box h3 {
+    color: #0f766e;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+/* =========================================
+   কীভাবে পৌঁছাবেন
+   ========================================= */
+.how-to-reach-card {
+    border-left: 6px solid #0d9488;
+}
+
+.reach-list li {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem 1.1rem 2.2rem;
+    margin-bottom: 0.6rem;
+    transition: all 0.25s ease;
+}
+
+.reach-list li:hover {
+    background-color: #ffffff;
+    border-color: #0d9488;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.reach-list li::before {
+    content: "➔";
+    left: 0.9rem;
+    color: #0d9488;
+}
+
+/* =========================================
+   ব্যক্তিগত কার্ড
+   ========================================= */
+.person-item {
+    background-color: #f8fafc;
+    border-left: 4px solid #0d9488;
+    padding: 1.2rem 1.4rem;
+    border-radius: 0 12px 12px 0;
+    margin-bottom: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.person-item:hover {
+    transform: translateX(8px);
+    background-color: #f0fdfa;
+    box-shadow: 0 4px 14px rgba(13, 148, 136, 0.12);
+}
+
+.person-item h3 {
+    color: #1e293b;
+    font-size: 1.22rem;
+    margin-bottom: 0.35rem;
+}
+
+/* =========================================
+   ফিডব্যাক ফর্ম ও গ্লোয়িং বোতাম
+   ========================================= */
+.feedback-card input,
+.feedback-card textarea {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.98rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.feedback-card input:focus,
+.feedback-card textarea:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.2);
+}
+
+.glowing-btn {
+    align-self: flex-start;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: #ffffff;
+    border: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+    transition: all 0.35s ease;
+}
+
+.glowing-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 148, 136, 0.5);
+}
+
+/* =========================================
+   লিঙ্ক ও ব্যাক বোতাম
+   ========================================= */
+.animated-link {
+    display: inline-block;
+    color: #0d9488;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.animated-link:hover {
+    color: #115e59;
+    transform: translateX(5px);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0f766e, #115e59);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+    transition: all 0.35s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 118, 110, 0.4);
+}
+
+/* ফুটার */
+footer {
+    text-align: center;
+    padding: 1.8rem;
+    background-color: #ffffff;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}
